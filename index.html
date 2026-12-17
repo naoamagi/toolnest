@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kostenlose Online-Rechner und praktische Alltags-Tools. Einfach direkt im Browser nutzen.">
+  <meta name="theme-color" content="#101827">
+  <title>ToolNest – Kostenlose Online-Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ToolNest Startseite"><span class="brand-mark">T</span> ToolNest</a>
+    <nav><a href="#tools">Tools</a><a href="#about">Über ToolNest</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">KOSTENLOS · OHNE ANMELDUNG</p>
+      <h1>Kleine Helfer.<br><span>Große Erleichterung.</span></h1>
+      <p class="hero-copy">Praktische Online-Tools für Berechnungen und den Alltag – direkt im Browser und kostenlos nutzbar.</p>
+      <a class="primary-link" href="#tools">Tools entdecken <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section id="tools" class="tools-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">DIE TOOLBOX</p><h2>Was möchtest du berechnen?</h2></div>
+        <span class="tool-count">3 kostenlose Tools</span>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="tool-icon">％</div>
+          <h3>Prozentrechner</h3>
+          <p>Prozentwerte, Anteile und Veränderungen schnell berechnen.</p>
+          <form id="percent-form" class="tool-form">
+            <label for="percent-base">Grundwert</label>
+            <input id="percent-base" type="number" step="any" placeholder="z. B. 250" required>
+            <label for="percent-rate">Prozentsatz (%)</label>
+            <input id="percent-rate" type="number" step="any" placeholder="z. B. 19" required>
+            <button type="submit">Berechnen</button>
+            <output id="percent-result" aria-live="polite">Dein Ergebnis erscheint hier.</output>
+          </form>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">⅓</div>
+          <h3>Dreisatz-Rechner</h3>
+          <p>Finde den fehlenden Wert bei proportionalen Verhältnissen.</p>
+          <form id="rule-form" class="tool-form">
+            <label for="rule-a">Wenn</label>
+            <input id="rule-a" type="number" step="any" placeholder="z. B. 4" required>
+            <label for="rule-b">dann</label>
+            <input id="rule-b" type="number" step="any" placeholder="z. B. 12" required>
+            <label for="rule-c">und bei diesem Wert</label>
+            <input id="rule-c" type="number" step="any" placeholder="z. B. 7" required>
+            <button type="submit">Fehlenden Wert berechnen</button>
+            <output id="rule-result" aria-live="polite">Dein Ergebnis erscheint hier.</output>
+          </form>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">↔</div>
+          <h3>Einheiten-Umrechner</h3>
+          <p>Wandle Kilometer, Meter, Zentimeter und Millimeter um.</p>
+          <form id="unit-form" class="tool-form">
+            <label for="unit-value">Wert</label>
+            <input id="unit-value" type="number" step="any" placeholder="z. B. 2,5" required>
+            <div class="select-row">
+              <div><label for="unit-from">Von</label><select id="unit-from"><option value="km">Kilometer</option><option value="m" selected>Meter</option><option value="cm">Zentimeter</option><option value="mm">Millimeter</option></select></div>
+              <div><label for="unit-to">In</label><select id="unit-to"><option value="km">Kilometer</option><option value="m">Meter</option><option value="cm" selected>Zentimeter</option><option value="mm">Millimeter</option></select></div>
+            </div>
+            <button type="submit">Umrechnen</button>
+            <output id="unit-result" aria-live="polite">Dein Ergebnis erscheint hier.</output>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <p class="eyebrow">ÜBER TOOLNEST</p>
+      <h2>Einfach. Praktisch. Kostenlos.</h2>
+      <p>ToolNest ist eine kleine Sammlung hilfreicher Werkzeuge. Die Berechnungen laufen direkt in deinem Browser; deine Eingaben werden nicht an einen Server gesendet.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> ToolNest</span><span>Ein unabhängiges Online-Tool-Projekt</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
