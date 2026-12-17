@@ -40,13 +40,13 @@ const I18N = {
     "navTools": "Tools",
     "navAbout": "About",
     "languageLabel": "LANGUAGE",
-    "eyebrow": "FREE · NO SIGN-UP",
-    "headline": "Small tools.<br><span>Big relief.</span>",
-    "heroCopy": "Useful online tools for calculations and everyday tasks — free to use right in your browser.",
+    "eyebrow": "YOUR YOUTUBE CREATOR TOOLKIT",
+    "headline": "Your YouTube.<br><span>Your creative toolkit.</span>",
+    "heroCopy": "Everything you need to make your YouTube channel stand out — free creator tools, right in your browser.",
     "discover": "Explore tools",
-    "toolbox": "THE TOOLBOX",
-    "toolHeading": "What would you like to calculate?",
-    "toolCount": "3 free tools",
+    "toolbox": "CREATE · DESIGN · GROW",
+    "toolHeading": "Your YouTube creator toolkit",
+    "toolCount": "Creator tools",
     "percentTitle": "Percentage calculator",
     "percentDesc": "Quickly calculate percentages, shares and changes.",
     "baseValue": "Base value",
@@ -66,9 +66,9 @@ const I18N = {
     "toLabel": "To",
     "convert": "Convert",
     "aboutEyebrow": "ABOUT LET'SGETTOOL",
-    "aboutTitle": "Simple. Useful. Free.",
-    "aboutCopy": "Let'sGetTool is a growing collection of useful tools. Calculations run directly in your browser; your entries are not sent to a server.",
-    "footerNote": "An independent online tools project",
+    "aboutTitle": "Your channel. Your style. Your tools.",
+    "aboutCopy": "Let'sGetTool is your YouTube creator toolkit. Create channel visuals directly in your browser; your images stay on your device.",
+    "footerNote": "Your YouTube creator toolkit",
     "invalidNumbers": "Please enter valid numbers.",
     "invalidRule": "Please enter valid numbers. The first value cannot be 0.",
     "resultPrefix": "Result:"
@@ -481,4 +481,4 @@ document.getElementById('unit-form').addEventListener('submit', event => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
-applyLanguage('de');
+applyLanguage('en');

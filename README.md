@@ -26,3 +26,17 @@ Upload/replace these three files in the root of the existing GitHub repository. 
 - Individual SEO pages, localized metadata, sitemap/hreflang links and translated legal pages are not implemented yet.
 - The language switch currently translates the homepage and current calculators; it does not yet create separate indexable URLs for each language.
 - The site still uses Google Fonts from an external source.
+
+
+## New: YouTube Thumbnail Batch Creator
+Open `youtube-thumbnail-batch.html` to create up to 100 thumbnails in one batch.
+- Upload up to 100 JPG, PNG or WebP images.
+- Import CSV or Excel (.xlsx/.xls) title lists.
+- Use a `title` or `titel` column; optionally add `filename` or `dateiname` to match titles to exact images. Otherwise rows are applied in upload order.
+- Set shared text style, position, numbering and image fit/crop behavior.
+- Export all outputs as a ZIP of PNG files.
+- Image processing happens in the browser. SheetJS and JSZip are loaded from jsDelivr CDN.
+
+
+## YouTube creator direction
+English-first YouTube creator toolkit with YouTube-inspired charcoal/red styling. New tools: Shorts Cover Creator (9:16 PNG export) and Channel Profile Picture Maker (circle crop, border, brightness, contrast, saturation, hue and gamma; transparent PNG export).

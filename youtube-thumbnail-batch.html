@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erstelle bis zu 100 YouTube-Thumbnails auf einmal. Bilder hochladen, individuelle Titel aus CSV oder Excel importieren und als ZIP exportieren.">
+  <meta name="theme-color" content="#101827">
+  <title>YouTube Thumbnail Batch Creator – Let'sGetTool</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="thumbnail-batch.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="thumbnail-batch.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span> Let'sGetTool</a>
+    <div class="header-right"><nav><a href="index.html#tools">Alle Tools</a><a href="#editor">Thumbnail Creator</a></nav></div>
+  </header>
+  <main class="batch-main">
+    <section class="batch-hero">
+      <p class="eyebrow">YOUTUBE CREATOR TOOL</p>
+      <h1>100 Thumbnails.<br><span>Ein Design. Individuelle Titel.</span></h1>
+      <p class="hero-copy">Lade deine Bilder und eine CSV- oder Excel-Liste mit Titeln hoch. Gestalte ein gemeinsames Layout und exportiere alle fertigen Thumbnails als ZIP.</p>
+      <div class="privacy-note"><span>✓</span> Die Bildverarbeitung findet lokal in deinem Browser statt. Deine Dateien werden nicht auf unseren Server hochgeladen.</div>
+    </section>
+
+    <section id="editor" class="batch-layout">
+      <div class="batch-controls">
+        <section class="batch-panel">
+          <div class="panel-heading"><span class="step">1</span><div><h2>Bilder hochladen</h2><p>Bis zu 100 JPG-, PNG- oder WebP-Dateien.</p></div></div>
+          <label class="upload-zone" for="image-files"><span class="upload-symbol">＋</span><strong>Bilder auswählen</strong><small>Mehrere Dateien gleichzeitig möglich</small></label>
+          <input id="image-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+          <div id="image-status" class="status-line">Noch keine Bilder ausgewählt.</div>
+        </section>
+
+        <section class="batch-panel">
+          <div class="panel-heading"><span class="step">2</span><div><h2>Titelliste importieren</h2><p>CSV oder Excel (.xlsx). Eine Zeile pro Bild.</p></div></div>
+          <label class="upload-zone compact" for="title-file"><span class="upload-symbol">⇧</span><strong>CSV-/Excel-Datei auswählen</strong><small>Spalte „title“ oder erste Spalte wird verwendet</small></label>
+          <input id="title-file" type="file" accept=".csv,.txt,.xlsx,.xls" hidden>
+          <div id="title-status" class="status-line">Noch keine Titelliste geladen.</div>
+          <div class="template-row"><a href="#" id="download-template">Beispiel-CSV herunterladen</a><span id="title-count"></span></div>
+          <div id="title-preview" class="title-preview"></div>
+        </section>
+
+        <section class="batch-panel">
+          <div class="panel-heading"><span class="step">3</span><div><h2>Design einstellen</h2><p>Ein Layout wird auf alle Bilder angewendet.</p></div></div>
+          <label for="title-position">Position des Titels</label>
+          <select id="title-position"><option value="bottom">Unten</option><option value="center">Mitte</option><option value="top">Oben</option></select>
+          <label for="font-family">Schriftart</label>
+          <select id="font-family"><option value="Arial">Arial</option><option value="Impact">Impact</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option></select>
+          <label for="font-size">Schriftgröße <output id="font-size-value">64 px</output></label>
+          <input id="font-size" type="range" min="28" max="110" value="64">
+          <label for="text-color">Textfarbe</label>
+          <div class="color-row"><input id="text-color" type="color" value="#ffffff"><span>Text</span><input id="outline-color" type="color" value="#101827"><span>Kontur</span></div>
+          <label for="numbering">Nummerierung</label>
+          <select id="numbering"><option value="off">Keine Nummerierung</option><option value="on">Nummer vor dem Titel</option></select>
+          <div class="two-fields">
+            <div><label for="number-start">Startnummer</label><input id="number-start" type="number" min="0" value="1"></div>
+            <div><label for="number-digits">Stellen</label><select id="number-digits"><option value="1">1 – 2 – 3</option><option value="2" selected>01 – 02 – 03</option><option value="3">001 – 002 – 003</option></select></div>
+          </div>
+          <label for="number-prefix">Nummer-Präfix (optional)</label><input id="number-prefix" type="text" placeholder="z. B. Folge ">
+          <label class="check-line"><input id="fit-image" type="checkbox" checked> Bild vollständig einpassen (mit Rand statt Beschnitt)</label>
+        </section>
+      </div>
+
+      <aside class="preview-column">
+        <section class="batch-panel preview-panel">
+          <div class="panel-heading"><span class="step">4</span><div><h2>Vorschau</h2><p>So sieht dein Thumbnail aus.</p></div></div>
+          <canvas id="preview-canvas" width="1280" height="720"></canvas>
+          <div id="preview-caption" class="preview-caption">Lade ein Bild hoch, um die Vorschau zu sehen.</div>
+          <div class="preview-nav"><button id="prev-image" type="button" class="secondary-button" disabled>← Zurück</button><span id="preview-index">0 / 0</span><button id="next-image" type="button" class="secondary-button" disabled>Weiter →</button></div>
+        </section>
+        <section class="batch-panel export-panel">
+          <div class="panel-heading"><span class="step">5</span><div><h2>Alle erstellen</h2><p>Fertige Thumbnails gesammelt exportieren.</p></div></div>
+          <button id="export-button" type="button" disabled>Alle Thumbnails als ZIP erstellen</button>
+          <div id="export-status" class="status-line" aria-live="polite">Wähle Bilder und importiere deine Titelliste.</div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+        </section>
+      </aside>
+    </section>
+    <section class="format-info"><h2>So sollte deine Titelliste aussehen</h2><p>Die einfachste Variante ist eine CSV- oder Excel-Tabelle mit einer Spalte namens <code>title</code>. Optional kannst du eine Spalte <code>filename</code> ergänzen, damit Titel gezielt Bildern zugeordnet werden.</p><div class="table-wrap"><table><thead><tr><th>filename (optional)</th><th>title</th></tr></thead><tbody><tr><td>video-01.jpg</td><td>Mein erster großer Erfolg!</td></tr><tr><td>video-02.jpg</td><td>Das hätte ich nie erwartet</td></tr><tr><td>video-03.jpg</td><td>100 Folgen später</td></tr></tbody></table></div><p class="fine-print">Ohne Dateinamen-Zuordnung werden die Titel der Reihe nach auf die Bilder angewendet. Die Anzahl der Titel muss dann nicht exakt gleich sein; fehlende Titel bleiben leer.</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> Let'sGetTool</span><a href="index.html">Zurück zur Startseite</a></footer>
+</body>
+</html>

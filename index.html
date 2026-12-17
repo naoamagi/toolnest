@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Let'sGetTool – kostenlose Online-Tools für Berechnungen und den Alltag. Einfach direkt im Browser nutzen.">
+  <meta name="description" content="Let'sGetTool – your YouTube toolkit. Create thumbnails, Shorts covers and channel profile pictures.">
   <meta name="theme-color" content="#101827">
-  <title>Let'sGetTool – Free Online Tools</title>
+  <title>Let'sGetTool – YouTube Creator Tools</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <nav><a href="#tools" data-i18n="navTools">Tools</a><a href="#about" data-i18n="navAbout">About</a></nav>
       <label class="language-label" for="language" data-i18n="languageLabel">Language</label>
       <select id="language" aria-label="Choose language">
-        <option value="de">Deutsch</option><option value="en">English</option>
+        <option value="en" selected>English</option><option value="de">Deutsch</option>
         <option value="zh-CN">中文</option><option value="hi">हिन्दी</option>
         <option value="es">Español</option><option value="ar">العربية</option>
         <option value="fr">Français</option><option value="bn">বাংলা</option>
@@ -28,18 +28,28 @@
   <main>
     <section class="hero">
       <p class="eyebrow" data-i18n="eyebrow">FREE · NO SIGN-UP</p>
-      <h1 data-i18n-html="headline">Small tools.<br><span>Big relief.</span></h1>
-      <p class="hero-copy" data-i18n="heroCopy">Useful online tools for calculations and everyday tasks — free to use right in your browser.</p>
+      <h1 data-i18n-html="headline">Your YouTube.<br><span>Your creative toolkit.</span></h1>
+      <p class="hero-copy" data-i18n="heroCopy">Everything you need to make your YouTube channel stand out — free creator tools, right in your browser.</p>
       <a class="primary-link" href="#tools"><span data-i18n="discover">Explore tools</span> <span aria-hidden="true">↓</span></a>
     </section>
 
     <section id="tools" class="tools-section">
       <div class="section-heading">
-        <div><p class="eyebrow" data-i18n="toolbox">THE TOOLBOX</p><h2 data-i18n="toolHeading">What would you like to calculate?</h2></div>
-        <span class="tool-count" data-i18n="toolCount">3 free tools</span>
+        <div><p class="eyebrow" data-i18n="toolbox">THE TOOLBOX</p><h2 data-i18n="toolHeading">Tools for creators</h2></div>
+        <span class="tool-count">YouTube &amp; Creator-Tools</span>
       </div>
 
+      <article class="tool-card featured-tool">
+        <div class="tool-icon">▶</div>
+        <h3>YouTube Thumbnail Batch Creator</h3>
+        <p>Bis zu 100 Bilder gleichzeitig gestalten – mit individuellen Titeln aus CSV oder Excel und automatischer Nummerierung.</p>
+        <a class="primary-link" href="youtube-thumbnail-batch.html">Tool öffnen <span aria-hidden="true">→</span></a>
+      </article>
+
       <div class="tool-grid">
+<article class="tool-card featured-tool"><div class="tool-icon">▣</div><h3>YouTube Thumbnail Batch Creator</h3><p>Create up to 100 video thumbnails at once, each with its own title from a CSV or Excel file.</p><a class="primary-link" href="youtube-thumbnail-batch.html">Open tool →</a></article>
+<article class="tool-card featured-tool"><div class="tool-icon">▯</div><h3>Shorts Cover Creator</h3><p>Design vertical 9:16 cover images for your YouTube Shorts, with text, colors and instant preview.</p><a class="primary-link" href="shorts-cover.html">Open tool →</a></article>
+<article class="tool-card featured-tool"><div class="tool-icon">◉</div><h3>Channel Profile Picture Maker</h3><p>Preview your profile image in a circle, add a border and fine-tune brightness, contrast, color and gamma.</p><a class="primary-link" href="profile-picture.html">Open tool →</a></article>
         <article class="tool-card">
           <div class="tool-icon">％</div>
           <h3 data-i18n="percentTitle">Percentage calculator</h3>
@@ -91,7 +101,7 @@
     <section id="about" class="about">
       <p class="eyebrow" data-i18n="aboutEyebrow">ABOUT LET'SGETTOOL</p>
       <h2 data-i18n="aboutTitle">Simple. Useful. Free.</h2>
-      <p data-i18n="aboutCopy">Let'sGetTool is a growing collection of useful tools. Calculations run directly in your browser; your entries are not sent to a server.</p>
+      <p data-i18n="aboutCopy">Let'sGetTool is your YouTube creator toolkit. Create channel visuals directly in your browser; your images stay on your device.</p>
     </section>
   </main>
 
