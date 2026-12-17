@@ -3,88 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kostenlose Online-Rechner und praktische Alltags-Tools. Einfach direkt im Browser nutzen.">
+  <meta name="description" content="Let'sGetTool – kostenlose Online-Tools für Berechnungen und den Alltag. Einfach direkt im Browser nutzen.">
   <meta name="theme-color" content="#101827">
-  <title>ToolNest – Kostenlose Online-Tools</title>
+  <title>Let'sGetTool – Free Online Tools</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="ToolNest Startseite"><span class="brand-mark">T</span> ToolNest</a>
-    <nav><a href="#tools">Tools</a><a href="#about">Über ToolNest</a></nav>
+    <a class="brand" href="#" aria-label="Let'sGetTool home"><span class="brand-mark">L</span> Let'sGetTool</a>
+    <div class="header-right">
+      <nav><a href="#tools" data-i18n="navTools">Tools</a><a href="#about" data-i18n="navAbout">About</a></nav>
+      <label class="language-label" for="language" data-i18n="languageLabel">Language</label>
+      <select id="language" aria-label="Choose language">
+        <option value="de">Deutsch</option><option value="en">English</option>
+        <option value="zh-CN">中文</option><option value="hi">हिन्दी</option>
+        <option value="es">Español</option><option value="ar">العربية</option>
+        <option value="fr">Français</option><option value="bn">বাংলা</option>
+        <option value="pt">Português</option><option value="id">Bahasa Indonesia</option>
+        <option value="ur">اردو</option>
+      </select>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">KOSTENLOS · OHNE ANMELDUNG</p>
-      <h1>Kleine Helfer.<br><span>Große Erleichterung.</span></h1>
-      <p class="hero-copy">Praktische Online-Tools für Berechnungen und den Alltag – direkt im Browser und kostenlos nutzbar.</p>
-      <a class="primary-link" href="#tools">Tools entdecken <span aria-hidden="true">↓</span></a>
+      <p class="eyebrow" data-i18n="eyebrow">FREE · NO SIGN-UP</p>
+      <h1 data-i18n-html="headline">Small tools.<br><span>Big relief.</span></h1>
+      <p class="hero-copy" data-i18n="heroCopy">Useful online tools for calculations and everyday tasks — free to use right in your browser.</p>
+      <a class="primary-link" href="#tools"><span data-i18n="discover">Explore tools</span> <span aria-hidden="true">↓</span></a>
     </section>
 
     <section id="tools" class="tools-section">
       <div class="section-heading">
-        <div><p class="eyebrow">DIE TOOLBOX</p><h2>Was möchtest du berechnen?</h2></div>
-        <span class="tool-count">3 kostenlose Tools</span>
+        <div><p class="eyebrow" data-i18n="toolbox">THE TOOLBOX</p><h2 data-i18n="toolHeading">What would you like to calculate?</h2></div>
+        <span class="tool-count" data-i18n="toolCount">3 free tools</span>
       </div>
 
       <div class="tool-grid">
         <article class="tool-card">
           <div class="tool-icon">％</div>
-          <h3>Prozentrechner</h3>
-          <p>Prozentwerte, Anteile und Veränderungen schnell berechnen.</p>
+          <h3 data-i18n="percentTitle">Percentage calculator</h3>
+          <p data-i18n="percentDesc">Quickly calculate percentages, shares and changes.</p>
           <form id="percent-form" class="tool-form">
-            <label for="percent-base">Grundwert</label>
-            <input id="percent-base" type="number" step="any" placeholder="z. B. 250" required>
-            <label for="percent-rate">Prozentsatz (%)</label>
-            <input id="percent-rate" type="number" step="any" placeholder="z. B. 19" required>
-            <button type="submit">Berechnen</button>
-            <output id="percent-result" aria-live="polite">Dein Ergebnis erscheint hier.</output>
+            <label for="percent-base" data-i18n="baseValue">Base value</label>
+            <input id="percent-base" type="number" step="any" placeholder="e.g. 250" required>
+            <label for="percent-rate" data-i18n="percentage">Percentage (%)</label>
+            <input id="percent-rate" type="number" step="any" placeholder="e.g. 19" required>
+            <button type="submit" data-i18n="calculate">Calculate</button>
+            <output id="percent-result" aria-live="polite" data-i18n="resultPlaceholder">Your result will appear here.</output>
           </form>
         </article>
 
         <article class="tool-card">
           <div class="tool-icon">⅓</div>
-          <h3>Dreisatz-Rechner</h3>
-          <p>Finde den fehlenden Wert bei proportionalen Verhältnissen.</p>
+          <h3 data-i18n="ruleTitle">Rule of three calculator</h3>
+          <p data-i18n="ruleDesc">Find the missing value in a proportional relationship.</p>
           <form id="rule-form" class="tool-form">
-            <label for="rule-a">Wenn</label>
-            <input id="rule-a" type="number" step="any" placeholder="z. B. 4" required>
-            <label for="rule-b">dann</label>
-            <input id="rule-b" type="number" step="any" placeholder="z. B. 12" required>
-            <label for="rule-c">und bei diesem Wert</label>
-            <input id="rule-c" type="number" step="any" placeholder="z. B. 7" required>
-            <button type="submit">Fehlenden Wert berechnen</button>
-            <output id="rule-result" aria-live="polite">Dein Ergebnis erscheint hier.</output>
+            <label for="rule-a" data-i18n="ifValue">If</label>
+            <input id="rule-a" type="number" step="any" placeholder="e.g. 4" required>
+            <label for="rule-b" data-i18n="thenValue">then</label>
+            <input id="rule-b" type="number" step="any" placeholder="e.g. 12" required>
+            <label for="rule-c" data-i18n="andFor">and for this value</label>
+            <input id="rule-c" type="number" step="any" placeholder="e.g. 7" required>
+            <button type="submit" data-i18n="findValue">Calculate missing value</button>
+            <output id="rule-result" aria-live="polite" data-i18n="resultPlaceholder">Your result will appear here.</output>
           </form>
         </article>
 
         <article class="tool-card">
           <div class="tool-icon">↔</div>
-          <h3>Einheiten-Umrechner</h3>
-          <p>Wandle Kilometer, Meter, Zentimeter und Millimeter um.</p>
+          <h3 data-i18n="unitTitle">Unit converter</h3>
+          <p data-i18n="unitDesc">Convert kilometres, metres, centimetres and millimetres.</p>
           <form id="unit-form" class="tool-form">
-            <label for="unit-value">Wert</label>
-            <input id="unit-value" type="number" step="any" placeholder="z. B. 2,5" required>
+            <label for="unit-value" data-i18n="valueLabel">Value</label>
+            <input id="unit-value" type="number" step="any" placeholder="e.g. 2.5" required>
             <div class="select-row">
-              <div><label for="unit-from">Von</label><select id="unit-from"><option value="km">Kilometer</option><option value="m" selected>Meter</option><option value="cm">Zentimeter</option><option value="mm">Millimeter</option></select></div>
-              <div><label for="unit-to">In</label><select id="unit-to"><option value="km">Kilometer</option><option value="m">Meter</option><option value="cm" selected>Zentimeter</option><option value="mm">Millimeter</option></select></div>
+              <div><label for="unit-from" data-i18n="fromLabel">From</label><select id="unit-from"><option value="km">Kilometres (km)</option><option value="m" selected>Metres (m)</option><option value="cm">Centimetres (cm)</option><option value="mm">Millimetres (mm)</option></select></div>
+              <div><label for="unit-to" data-i18n="toLabel">To</label><select id="unit-to"><option value="km">Kilometres (km)</option><option value="m">Metres (m)</option><option value="cm" selected>Centimetres (cm)</option><option value="mm">Millimetres (mm)</option></select></div>
             </div>
-            <button type="submit">Umrechnen</button>
-            <output id="unit-result" aria-live="polite">Dein Ergebnis erscheint hier.</output>
+            <button type="submit" data-i18n="convert">Convert</button>
+            <output id="unit-result" aria-live="polite" data-i18n="resultPlaceholder">Your result will appear here.</output>
           </form>
         </article>
       </div>
     </section>
 
     <section id="about" class="about">
-      <p class="eyebrow">ÜBER TOOLNEST</p>
-      <h2>Einfach. Praktisch. Kostenlos.</h2>
-      <p>ToolNest ist eine kleine Sammlung hilfreicher Werkzeuge. Die Berechnungen laufen direkt in deinem Browser; deine Eingaben werden nicht an einen Server gesendet.</p>
+      <p class="eyebrow" data-i18n="aboutEyebrow">ABOUT LET'SGETTOOL</p>
+      <h2 data-i18n="aboutTitle">Simple. Useful. Free.</h2>
+      <p data-i18n="aboutCopy">Let'sGetTool is a growing collection of useful tools. Calculations run directly in your browser; your entries are not sent to a server.</p>
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span> ToolNest</span><span>Ein unabhängiges Online-Tool-Projekt</span></footer>
+  <footer><span>© <span id="year"></span> Let'sGetTool</span><span data-i18n="footerNote">An independent online tools project</span></footer>
   <script src="script.js"></script>
 </body>
 </html>

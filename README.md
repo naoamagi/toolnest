@@ -1,26 +1,28 @@
-# ToolNest – kostenlose Online-Toolbox
+# Let'sGetTool – multilingual online tools
 
-## Dateien
-- `index.html` – Seitenstruktur und Inhalte
-- `style.css` – Gestaltung und responsive Layout
-- `script.js` – Berechnungen der drei Tools
+This is the first multilingual foundation for Let'sGetTool.
 
-## Lokal testen
-`index.html` im Browser öffnen. Es ist kein Build-Schritt nötig.
+## Included
+- Rebranded homepage: Let'sGetTool
+- Language selector with 11 planned languages: German, English, Mandarin Chinese, Hindi, Spanish, Standard Arabic, French, Bengali, Portuguese, Indonesian and Urdu
+- Translated homepage text and the three existing tools
+- RTL layout direction for Arabic and Urdu
+- Locale-aware number formatting
+- Existing percentage, rule-of-three and length conversion calculators
 
-## Kostenlos veröffentlichen mit Cloudflare Pages
-1. Ein GitHub-Konto erstellen oder anmelden.
-2. Ein neues Repository erstellen und diese drei Dateien hochladen.
-3. Bei Cloudflare anmelden und Pages öffnen.
-4. „Create a project“ → „Connect to Git“ auswählen.
-5. Das GitHub-Repository auswählen.
-6. Als Framework „None“ wählen; Build command leer lassen.
-7. Als Build output directory `/` eintragen (falls die Oberfläche einen Wert verlangt) und deployen.
+## Files
+- `index.html` – page structure
+- `style.css` – layout and responsive styling
+- `script.js` – translations and calculator logic
 
-Danach stellt Cloudflare eine kostenlose `*.pages.dev`-Adresse bereit.
+## Test locally
+Open `index.html` in a browser. No build step is required.
 
-## Hinweise vor dem öffentlichen Start
-- „ToolNest“ ist vorläufiger Projektname; vor einer späteren kommerziellen Nutzung Marken- und Domainverfügbarkeit prüfen.
-- Vor Werbung oder Monetarisierung müssen Impressum, Datenschutzhinweise und die jeweils geltenden Anbieterbedingungen ergänzt bzw. geprüft werden.
-- Die Seite lädt derzeit Google Fonts von extern. Für einen möglichst datensparsamen öffentlichen Betrieb können wir die Schrift lokal einbinden oder auf Systemschriften umstellen.
-- Noch keine Werbung eingebaut. Erst Inhalte, Qualität und Besucher aufbauen.
+## Deploy
+Upload/replace these three files in the root of the existing GitHub repository. Cloudflare Pages should deploy automatically after the commit.
+
+## Important next steps
+- The translations are a first working draft and should be reviewed by native speakers before a public launch.
+- Individual SEO pages, localized metadata, sitemap/hreflang links and translated legal pages are not implemented yet.
+- The language switch currently translates the homepage and current calculators; it does not yet create separate indexable URLs for each language.
+- The site still uses Google Fonts from an external source.
