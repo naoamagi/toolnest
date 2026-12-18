@@ -5,10 +5,10 @@ This is the first multilingual foundation for Let'sGetTool.
 ## Included
 - Rebranded homepage: Let'sGetTool
 - Language selector with 11 planned languages: German, English, Mandarin Chinese, Hindi, Spanish, Standard Arabic, French, Bengali, Portuguese, Indonesian and Urdu
-- Translated homepage text and the three existing tools
+- Translated homepage text and the YouTube creator homepage
 - RTL layout direction for Arabic and Urdu
-- Locale-aware number formatting
-- Existing percentage, rule-of-three and length conversion calculators
+- English is the default homepage language
+- YouTube Thumbnail Batch Creator, Shorts Cover Creator and Channel Profile Picture Maker
 
 ## Files
 - `index.html` – page structure

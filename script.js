@@ -410,7 +410,7 @@ const I18N = {
 
 const languageSelect = document.getElementById('language');
 const supported = Object.keys(I18N);
-let currentLanguage = 'de';
+let currentLanguage = 'en';
 
 function applyLanguage(language) {
   currentLanguage = supported.includes(language) ? language : 'en';
@@ -428,57 +428,9 @@ function applyLanguage(language) {
   });
   languageSelect.value = currentLanguage;
   document.title = `Let'sGetTool – ${currentLanguage === 'de' ? 'Kostenlose Online-Tools' : 'Free Online Tools'}`;
-  document.getElementById('percent-result').textContent = t.resultPlaceholder;
-  document.getElementById('rule-result').textContent = t.resultPlaceholder;
-  document.getElementById('unit-result').textContent = t.resultPlaceholder;
-  document.getElementById('percent-base').placeholder = currentLanguage === 'de' ? 'z. B. 250' : 'e.g. 250';
-  document.getElementById('percent-rate').placeholder = currentLanguage === 'de' ? 'z. B. 19' : 'e.g. 19';
-  document.getElementById('rule-a').placeholder = '4';
-  document.getElementById('rule-b').placeholder = '12';
-  document.getElementById('rule-c').placeholder = '7';
-  document.getElementById('unit-value').placeholder = currentLanguage === 'de' ? 'z. B. 2,5' : 'e.g. 2.5';
-  document.querySelectorAll('#unit-from option, #unit-to option').forEach(option => {
-    const names = currentLanguage === 'de'
-      ? {km:'Kilometer',m:'Meter',cm:'Zentimeter',mm:'Millimeter'}
-      : {km:'Kilometres',m:'Metres',cm:'Centimetres',mm:'Millimetres'};
-    option.textContent = `${names[option.value]} (${option.value})`;
-  });
   document.querySelectorAll('input,select').forEach(el => el.setAttribute('aria-label', el.labels?.[0]?.textContent || el.getAttribute('aria-label') || ''));
 }
 languageSelect.addEventListener('change', e => applyLanguage(e.target.value));
-
-const formatter = () => new Intl.NumberFormat(currentLanguage, { maximumFractionDigits: 8 });
-const show = (id, message) => { document.getElementById(id).textContent = message; };
-const readNumber = id => Number(document.getElementById(id).value);
-const valid = (...values) => values.every(Number.isFinite);
-
-document.getElementById('percent-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const t = I18N[currentLanguage], fmt = formatter();
-  const base = readNumber('percent-base'), rate = readNumber('percent-rate');
-  if (!valid(base, rate)) return show('percent-result', t.invalidNumbers);
-  show('percent-result', `${fmt.format(rate)} % ${currentLanguage === 'de' ? 'von' : 'of'} ${fmt.format(base)} = ${fmt.format(base * rate / 100)}`);
-});
-
-document.getElementById('rule-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const t = I18N[currentLanguage], fmt = formatter();
-  const a = readNumber('rule-a'), b = readNumber('rule-b'), c = readNumber('rule-c');
-  if (!valid(a, b, c) || a === 0) return show('rule-result', t.invalidRule);
-  show('rule-result', `${t.resultPrefix} ${fmt.format((b * c) / a)}`);
-});
-
-const factors = { km: 1000, m: 1, cm: 0.01, mm: 0.001 };
-document.getElementById('unit-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const fmt = formatter();
-  const value = readNumber('unit-value');
-  const from = document.getElementById('unit-from').value;
-  const to = document.getElementById('unit-to').value;
-  if (!Number.isFinite(value)) return show('unit-result', I18N[currentLanguage].invalidNumbers);
-  const result = value * factors[from] / factors[to];
-  show('unit-result', `${fmt.format(value)} ${from} = ${fmt.format(result)} ${to}`);
-});
 
 document.getElementById('year').textContent = new Date().getFullYear();
 applyLanguage('en');
